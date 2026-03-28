@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | EcoTrack{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper" id="dashboard-capture">
+    
+    <div class="dashboard-header">
+        <h2>Welcome, {{ user.username }}</h2>
+        <button id="download-btn" class="btn-outline">Download Report</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Input Form -->
+        <div class="dash-card form-card">
+            <h3>Calculate Input</h3>
+            <form method="POST" action="{% url 'dashboard' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Travel Distance (km/week)</label>
+                    <input type="number" step="0.1" name="travel" required>
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Type</label>
+                    <select name="vehicle">
+                        <option value="car">Car</option>
+                        <option value="bike">Bike</option>
+                        <option value="public">Public Transport</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Electricity Usage (kWh)</label>
+                    <input type="number" step="0.1" name="energy" required>
+                </div>
+                <div class="form-group">
+                    <label>Diet Frequency</label>
+                    <select name="diet">
+                        <option value="veg">Vegetarian</option>
+                        <option value="nonveg">Non-Vegetarian</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-solid block-btn">Calculate</button>
+            </form>
+        </div>
+
+        <!-- Result Display -->
+        <div class="dash-card result-card">
+            <h3>Carbon Footprint</h3>
+            {% if latest %}
+                <div class="result-number {% if category == 'Low' %}text-low{% elif category == 'Medium' %}text-medium{% else %}text-high{% endif %}">
+                    {{ latest.carbon_result }} <span>kg CO₂</span>
+                </div>
+                <div class="result-category">
+                    Category: <strong>{{ category }}</strong>
+                </div>
+                
+                <h4 class="tips-header">Actionable Tips</h4>
+                <ul class="tips-list">
+                    {% for tip in tips %}
+                        <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="placeholder-text">Submit the form to see your result.</p>
+            {% endif %}
+        </div>
+
+        <!-- History Graph -->
+        <div class="dash-card graph-card">
+            <h3>Emission History</h3>
+            {% if history %}
+                <canvas id="carbonChart"></canvas>
+            {% else %}
+                <p class="placeholder-text">No previous records.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const historyDates = {{ history_dates|safe|default:"[]" }};
+    const historyValues = {{ history_values|safe|default:"[]" }};
+</script>
+{% endblock %}

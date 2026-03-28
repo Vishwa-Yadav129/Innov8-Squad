@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EcoTrack Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Track Your Impact. Save Our Planet.</h1>
+        <p>Measure, understand, and reduce your carbon footprint with our AI-powered EcoTrack.</p>
+        <a href="{% url 'login' %}" class="btn-solid btn-large">Get Started Today</a>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2 class="section-title">Why EcoTrack?</h2>
+    <div class="card-grid">
+        <div class="feature-card">
+            <div class="card-icon">🧮</div>
+            <h3>Carbon Calculator</h3>
+            <p>Accurately measure your emissions from travel, energy, and diet.</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">📈</div>
+            <h3>Track Progress</h3>
+            <p>Visualize your carbon history and watch your impact lower over time.</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🤖</div>
+            <h3>AI Chatbot</h3>
+            <p>Get instant answers to your sustainability questions anytime.</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">💡</div>
+            <h3>Tips & Awareness</h3>
+            <p>Receive personalized actionable steps to live a greener life.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
